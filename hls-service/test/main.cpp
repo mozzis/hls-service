@@ -26,13 +26,19 @@ int main()
         return 1;
     }
 
-    int servnum = StartStream("iap1");
-    if (servnum < 0) {
+    int servnum1 = StartStream("iap1");
+    if (servnum1 < 0) {
         std::cerr << "Failed to start stream 'iap1'" << std::endl;
         StopWebServer();
         return 1;
     }
 
+    int servnum2 = StartStream("iap2");
+    if (servnum2 < 0) {
+        std::cerr << "Failed to start stream 'iap2'" << std::endl;
+        StopWebServer();
+        return 2;
+    }
     std::cout << "Service started. Press Enter or CTRL-C to stop..." << std::endl;
 
     // Wait for Enter or CTRL-C
@@ -46,7 +52,8 @@ int main()
     }
 
     // Stop stream and web server
-    StopStream(servnum);
+    StopStream(servnum1);
+    StopStream(servnum2);
     StopWebServer();
 
     std::cout << "Service stopped." << std::endl;
