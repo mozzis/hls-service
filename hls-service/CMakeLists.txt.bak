@@ -1,0 +1,23 @@
+cmake_minimum_required(VERSION 3.15)
+project(HlsService)
+
+# Set C++ standard to 17
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+# Find GStreamer
+find_package(GStreamer 1.0 REQUIRED)
+include_directories(${GSTREAMER_INCLUDE_DIRS})
+
+# Add the source files
+add_library(HlsService SHARED src/HlsService.cpp src/WebServer.cpp)
+
+# Link against GStreamer libraries
+# Add civetweb
+add_subdirectory(lib/civetweb)
+include_directories(lib/civetweb/include)
+
+target_link_libraries(HlsService ${GSTREAMER_LIBRARIES} civetweb)
+
+# Define the output directory for the shared library
+set(CMAKE_LIBRARY_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/lib)
